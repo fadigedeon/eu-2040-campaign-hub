@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU 2040: 100% Renewable Victory — Greenpeace Digital Campaign Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Syne, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050D09',
+            forest: '#0A1A12',
+            gpGreen: '#66CC00',
+            solarAmber: '#FFB800',
+            horizonCyan: '#38BDF8',
+            ivory: '#F4FAF6',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050D09;
+      --gp-green: #66CC00;
+      --solar-amber: #FFB800;
+      --horizon-cyan: #38BDF8;
+      --ivory: #F4FAF6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Blueprint Grid Overlay */
+    .architectural-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(102, 204, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(102, 204, 0, 0.045) 1px, transparent 1px);
+    }
+
+    /* Custom Cursor Follower Halo */
+    #cursor-halo {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(102, 204, 0, 0.11) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+      mix-blend-mode: screen;
+    }
+
+    /* Oversized Outline Display Text */
+    .outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(244, 250, 246, 0.11);
+      user-select: none;
+    }
+
+    /* Wind Turbine Blade Continuous Spin */
+    @keyframes spinTurbine {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .turbine-spin-slow {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinTurbine 9s linear infinite;
+    }
+    .turbine-spin-med {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinTurbine 6.8s linear infinite;
+    }
+    .turbine-spin-fast {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinTurbine 5.4s linear infinite;
+    }
+
+    /* Solar Shimmer Sweep */
+    @keyframes solarShimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+    .solar-glint {
+      animation: solarShimmer 4.5s ease-in-out infinite;
+    }
+
+    /* Floating Solar Motes */
+    @keyframes floatMote {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
+      50% { transform: translateY(-28px) translateX(12px); opacity: 0.85; }
+    }
+    .mote {
+      animation: floatMote var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: rgba(10, 26, 18, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(244, 250, 246, 0.09);
+    }
+
+    .glass-pill {
+      background: rgba(5, 13, 9, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(102, 204, 0, 0.24);
+    }
+
+    /* 3D Tilt Card Setup */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .tilt-layer-1 { transform: translateZ(18px); }
+    .tilt-layer-2 { transform: translateZ(38px); }
+    .tilt-layer-3 { transform: translateZ(56px); }
+
+    /* Emoji Burst Animation */
+    @keyframes emojiPop {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx, 0px), -110px) scale(1.45); opacity: 0; }
+    }
+    .emoji-burst {
+      position: absolute;
+      pointer-events: none;
+      animation: emojiPop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 50;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TikTok Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 25%; }
+      50% { height: 100%; }
+    }
+    .eq-bar {
+      animation: eqPulse 0.7s ease-in-out infinite;
+    }
+
+    /* Beat Drop Impact Flash */
+    @keyframes beatFlash {
+      0% { opacity: 0.95; transform: scale(1.06); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+    .animate-beat-flash {
+      animation: beatFlash 0.55s ease-out forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050D09;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #173324;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #66CC00;
+    }
+  </style>
+</head>
+<body class="architectural-grid selection:bg-gpGreen selection:text-obsidian">
+
+  <!-- Ambient Mouse Halo -->
+  <div id="cursor-halo" class="hidden md:block"></div>
+
+  <!-- Floating Glassmorphic Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+    <nav class="glass-pill pointer-events-auto rounded-full px-3 sm:px-5 py-2.5 flex items-center gap-2 sm:gap-5 shadow-[0_12px_40px_rgba(0,0,0,0.65)] max-w-full overflow-x-auto">
+      <a href="#hero" class="flex items-center gap-2 shrink-0 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-gpGreen animate-pulse"></span>
+        <span class="font-display font-extrabold text-xs sm:text-sm tracking-wider text-ivory group-hover:text-gpGreen transition">GREENPEACE</span>
+      </a>
+
+      <div class="h-4 w-px bg-white/15 shrink-0"></div>
+
+      <div class="flex items-center gap-1 sm:gap-2 text-xs font-mono shrink-0">
+        <a href="#instagram-studio" data-nav="instagram-studio" class="nav-link px-2.5 py-1.5 rounded-full text-ivory/75 hover:text-ivory hover:bg-white/10 transition">
+          01. IG Macro
+        </a>
+        <a href="#tiktok-reel" data-nav="tiktok-reel" class="nav-link px-2.5 py-1.5 rounded-full text-ivory/75 hover:text-ivory hover:bg-white/10 transition">
+          02. TikTok Reel
+        </a>
+        <a href="#nro-strategy" data-nav="nro-strategy" class="nav-link px-2.5 py-1.5 rounded-full text-ivory/75 hover:text-ivory hover:bg-white/10 transition">
+          03. NRO Rollout
+        </a>
+      </div>
+
+      <button id="copy-all-brief-btn" class="ml-1 shrink-0 bg-gpGreen hover:bg-[#77e600] text-obsidian font-bold text-xs px-3.5 py-1.5 rounded-full transition transform active:scale-95 flex items-center gap-1.5 shadow-[0_0_20px_rgba(102,204,0,0.35)]">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        <span class="hidden sm:inline">Copy Complete Brief</span>
+        <span class="sm:hidden">Copy Brief</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-LAYER PARALLAX HERO SECTION (100VH)                             -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-10 px-4 sm:px-8 lg:px-14">
+
+    <!-- Parallax Layer 1: Deep Solar-Dawn Radial Orb -->
+    <div id="parallax-sky" class="absolute inset-0 pointer-events-none will-change-transform">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[620px] rounded-full opacity-45 blur-3xl"
+           style="background: radial-gradient(circle, rgba(255,184,0,0.32) 0%, rgba(102,204,0,0.18) 42%, rgba(56,189,248,0.08) 70%, transparent 100%);"></div>
+      <div class="absolute bottom-24 right-10 w-[520px] h-[520px] rounded-full opacity-30 blur-3xl"
+           style="background: radial-gradient(circle, rgba(56,189,248,0.28) 0%, transparent 70%);"></div>
+    </div>
+
+    <!-- Floating Solar Light Motes -->
+    <div id="solar-motes" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- Parallax Layer 2: Oversized Kinetic Outline Typography -->
+    <div id="parallax-watermark" class="absolute top-[22%] left-0 right-0 pointer-events-none select-none overflow-hidden whitespace-nowrap will-change-transform z-0">
+      <div class="font-display font-extrabold text-[17vw] leading-none tracking-tighter outline-text">
+        100% RENEWABLE • 2040
+      </div>
+    </div>
+
+    <!-- Parallax Layer 3: Multi-Layer SVG European Clean-Energy Horizon -->
+    <div class="absolute inset-x-0 bottom-0 h-[44vh] sm:h-[52vh] pointer-events-none z-10 overflow-hidden">
+      <!-- Distant Hills & Sunbeams (0.35x Parallax) -->
+      <svg id="parallax-horizon-far" class="absolute bottom-0 w-full h-full will-change-transform" viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sunBeamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#FFB800" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#66CC00" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="farHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0E291C" />
+            <stop offset="100%" stop-color="#050D09" />
+          </linearGradient>
+        </defs>
+        <!-- Sunburst Rays -->
+        <polygon points="720,40 380,420 560,420" fill="url(#sunBeamGrad)" />
+        <polygon points="720,40 660,420 840,420" fill="url(#sunBeamGrad)" />
+        <polygon points="720,40 940,420 1140,420" fill="url(#sunBeamGrad)" />
+        <!-- Rolling European Ridges -->
+        <path d="M0,260 Q280,180 580,245 T1160,210 T1440,250 L1440,420 L0,420 Z" fill="url(#farHillGrad)" />
+      </svg>
+
+      <!-- Mid-Ground Wind Turbines & Solar Arrays (0.55x Parallax) -->
+      <svg id="parallax-horizon-mid" class="absolute bottom-0 w-full h-full will-change-transform" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="midRidge" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0A1F15" />
+            <stop offset="100%" stop-color="#050D09" />
+          </linearGradient>
+          <linearGradient id="solarPanelBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+
+        <!-- Wind Turbine 1 (Left) -->
+        <g transform="translate(210, 125)">
+          <rect x="-2.5" y="0" width="5" height="175" fill="#94A3B8" opacity="0.55" />
+          <g class="turbine-spin-slow">
+            <path d="M0,0 L-3,-82 L0,-90 L3,-82 Z" fill="#F4FAF6" opacity="0.85" />
+            <path d="M0,0 L71,41 L78,48 L68,46 Z" fill="#F4FAF6" opacity="0.85" />
+            <path d="M0,0 L-71,41 L-78,48 L-68,46 Z" fill="#F4FAF6" opacity="0.85" />
+            <circle cx="0" cy="0" r="4.5" fill="#66CC00" />
+          </g>
+        </g>
+
+        <!-- Wind Turbine 2 (Center-Left Tall) -->
+        <g transform="translate(450, 88)">
+          <rect x="-3" y="0" width="6" height="215" fill="#CBD5E1" opacity="0.7" />
+          <g class="turbine-spin-fast">
+            <path d="M0,0 L-3.5,-96 L0,-105 L3.5,-96 Z" fill="#F4FAF6" />
+            <path d="M0,0 L84,48 L91,55 L80,53 Z" fill="#F4FAF6" />
+            <path d="M0,0 L-84,48 L-91,55 L-80,53 Z" fill="#F4FAF6" />
+            <circle cx="0" cy="0" r="5" fill="#FFB800" />
+          </g>
+        </g>
+
+        <!-- Wind Turbine 3 (Right) -->
+        <g transform="translate(1150, 110)">
+          <rect x="-3" y="0" width="6" height="195" fill="#CBD5E1" opacity="0.65" />
+          <g class="turbine-spin-med">
+            <path d="M0,0 L-3,-88 L0,-96 L3,-88 Z" fill="#F4FAF6" opacity="0.9" />
+            <path d="M0,0 L76,44 L83,51 L73,49 Z" fill="#F4FAF6" opacity="0.9" />
+            <path d="M0,0 L-76,44 L-83,51 L-73,49 Z" fill="#F4FAF6" opacity="0.9" />
+            <circle cx="0" cy="0" r="4.5" fill="#66CC00" />
+          </g>
+        </g>
+
+        <!-- Wind Turbine 4 (Far Right) -->
+        <g transform="translate(1310, 155)">
+          <rect x="-2" y="0" width="4" height="145" fill="#94A3B8" opacity="0.45" />
+          <g class="turbine-spin-slow">
+            <path d="M0,0 L-2.5,-66 L0,-72 L2.5,-66 Z" fill="#F4FAF6" opacity="0.7" />
+            <path d="M0,0 L58,33 L63,39 L55,37 Z" fill="#F4FAF6" opacity="0.7" />
+            <path d="M0,0 L-58,33 L-63,39 L-55,37 Z" fill="#F4FAF6" opacity="0.7" />
+            <circle cx="0" cy="0" r="3.5" fill="#38BDF8" />
+          </g>
+        </g>
+
+        <!-- Mid-ground Terrain -->
+        <path d="M0,305 Q360,265 740,295 T1440,280 L1440,420 L0,420 Z" fill="url(#midRidge)" />
+
+        <!-- Photovoltaic Solar Panel Arrays -->
+        <g transform="translate(640, 272)">
+          <polygon points="0,26 55,8 125,8 78,26" fill="url(#solarPanelBlue)" stroke="#38BDF8" stroke-width="1" />
+          <polygon points="90,26 145,8 215,8 168,26" fill="url(#solarPanelBlue)" stroke="#38BDF8" stroke-width="1" />
+          <polygon points="180,26 235,8 305,8 258,26" fill="url(#solarPanelBlue)" stroke="#38BDF8" stroke-width="1" />
+          <polygon points="270,26 325,8 395,8 348,26" fill="url(#solarPanelBlue)" stroke="#38BDF8" stroke-width="1" />
+        </g>
+      </svg>
+
+      <!-- Foreground European Eco-Cityscape Silhouette (0.75x Parallax) -->
+      <svg id="parallax-horizon-near" class="absolute bottom-0 w-full h-44 will-change-transform" viewBox="0 0 1440 180" preserveAspectRatio="none">
+        <path d="M0,180 L0,132 L65,132 L65,105 L110,105 L110,128 L175,128 L175,92 L205,78 L235,92 L235,130 L320,130 L320,112 L390,112 L390,136 L520,136 L520,118 L575,118 L575,138 L780,138 L780,104 L835,104 L835,132 L920,132 L920,96 L965,96 L965,126 L1080,126 L1080,110 L1145,110 L1145,135 L1275,135 L1275,98 L1335,98 L1335,128 L1440,128 L1440,180 Z" fill="#050D09" />
+        <!-- Glowing Green Horizon Line -->
+        <path d="M0,132 L65,132 L65,105 L110,105 L110,128 L175,128 L175,92 L205,78 L235,92 L235,130 L320,130 L320,112 L390,112 L390,136 L520,136 L520,118 L575,118 L575,138 L780,138 L780,104 L835,104 L835,132 L920,132 L920,96 L965,96 L965,126 L1080,126 L1080,110 L1145,110 L1145,135 L1275,135 L1275,98 L1335,98 L1335,128 L1440,128" fill="none" stroke="#66CC00" stroke-width="1.5" opacity="0.45" />
+      </svg>
+    </div>
+
+    <!-- Foreground Editorial Content -->
+    <div class="relative z-20 max-w-6xl mx-auto w-full my-auto pt-6">
+      <!-- Author & Rapid-Response Pill -->
+      <div class="inline-flex flex-wrap items-center gap-2.5 glass-panel px-4 py-2 rounded-full mb-6 border border-gpGreen/30">
+        <span class="px-2 py-0.5 rounded-full bg-gpGreen text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider">Victory Brief</span>
+        <span class="font-mono text-[11px] sm:text-xs text-ivory/85 tracking-wide">
+          FADI GEDEON <span class="text-gpGreen mx-1">•</span> DIGITAL TRANSFORMATION LEAD, GREENPEACE MENA
+        </span>
+      </div>
+
+      <!-- Main Hero Headline -->
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[5.25rem] leading-[0.98] tracking-tight text-ivory max-w-5xl">
+        EUROPE GOES <br class="hidden sm:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gpGreen via-[#99ff33] to-solarAmber">100% RENEWABLE</span>
+        <span class="inline-block align-middle ml-1 sm:ml-3 px-4 sm:px-6 py-1 sm:py-2 rounded-2xl bg-gpGreen text-obsidian text-3xl sm:text-5xl lg:text-6xl shadow-[0_0_40px_rgba(102,204,0,0.45)] transform -rotate-1">
+          BY 2040
+        </span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mt-6 text-base sm:text-xl text-ivory/80 max-w-2xl leading-relaxed font-normal">
+        A high-velocity digital advocacy package engineered to celebrate historic people power, dominate social algorithms, and mobilize National &amp; Regional Offices worldwide.
+      </p>
+
+      <!-- Action & Anchor Triggers -->
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#instagram-studio" class="bg-gpGreen hover:bg-[#77e600] text-obsidian font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl transition transform hover:-translate-y-0.5 shadow-[0_10px_30px_rgba(102,204,0,0.35)] flex items-center gap-2">
+          <span>Explore the Campaign Package</span>
+          <span class="text-lg">↓</span>
+        </a>
+        <a href="#nro-strategy" class="glass-panel hover:border-gpGreen/50 text-ivory font-semibold text-sm sm:text-base px-6 py-3.5 rounded-2xl transition flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-solarAmber"></span>
+          <span>NRO Distribution Command</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Hero Metrics Strip -->
+    <div class="relative z-20 max-w-6xl mx-auto w-full mt-12">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 border border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gpGreen/15 border border-gpGreen/30 flex items-center justify-center text-gpGreen font-mono font-bold text-sm">⚡</div>
+          <div>
+            <div class="font-mono font-bold text-xs sm:text-sm text-gpGreen">2040 TARGET LOCKED</div>
+            <div class="text-xs text-ivory/60">Binding EU Clean Grid Mandate</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-horizonCyan/15 border border-horizonCyan/30 flex items-center justify-center text-horizonCyan font-mono font-bold text-sm">🇪🇺</div>
+          <div>
+            <div class="font-mono font-bold text-xs sm:text-sm text-ivory">27 EU MEMBER STATES</div>
+            <div class="text-xs text-ivory/60">Fossil-Free Policy Milestone</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-solarAmber/15 border border-solarAmber/30 flex items-center justify-center text-solarAmber font-mono font-bold text-sm">⏱</div>
+          <div>
+            <div class="font-mono font-bold text-xs sm:text-sm text-solarAmber">48-HR NRO ROLLOUT</div>
+            <div class="text-xs text-ivory/60">3-Wave Synchronized Launch</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gpGreen/15 border border-gpGreen/30 flex items-center justify-center text-gpGreen font-mono font-bold text-sm">✊</div>
+          <div>
+            <div class="font-mono font-bold text-xs sm:text-sm text-ivory">100% PEOPLE POWERED</div>
+            <div class="text-xs text-ivory/60">Activist &amp; Community Driven</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 01: INTERACTIVE INSTAGRAM MACRO STUDIO                        -->
+  <!-- ===================================================================== -->
+  <section id="instagram-studio" class="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-gpGreen mb-2 flex items-center gap-2">
+            <span class="w-6 h-px bg-gpGreen"></span>
+            <span>Deliverable 01 // Social Feed &amp; Story Reshare Engine</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">
+            Instagram Macro Studio
+          </h2>
+        </div>
+        <p class="text-ivory/70 max-w-md text-sm sm:text-base">
+          Engineered at <span class="font-mono text-ivory">1080 × 1350 px (4:5)</span> with centered typography inside the <span class="font-mono text-gpGreen">9:16 Story safe-zone</span> for frictionless one-tap resharing.
+        </p>
+      </div>
+
+      <!-- Asymmetric 2-Column Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- LEFT COLUMN: Interactive 3D-Tilt 4:5 Instagram Post Mockup (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center reveal-on-scroll">
+
+          <!-- Interactive Art-Direction Toggles -->
+          <div class="w-full max-w-[400px] flex flex-wrap items-center justify-between gap-2 mb-4 glass-panel p-2 rounded-2xl">
+            <div class="flex items-center gap-1 bg-obsidian/70 p-1 rounded-xl">
+              <button id="ig-mode-feed" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-gpGreen text-obsidian transition">
+                Feed (4:5)
+              </button>
+              <button id="ig-mode-story" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-ivory/75 hover:text-ivory transition">
+                Story Safe-Zone
+              </button>
+            </div>
+
+            <button id="ig-theme-toggle" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border border-solarAmber/40 text-solarAmber hover:bg-solarAmber/10 transition flex items-center gap-1.5">
+              <span id="ig-theme-dot" class="w-2 h-2 rounded-full bg-solarAmber"></span>
+              <span id="ig-theme-label">Golden Hour</span>
+            </button>
+          </div>
+
+          <!-- Instagram Post Shell -->
+          <div class="w-full max-w-[400px] rounded-3xl glass-panel p-3.5 shadow-[0_25px_70px_rgba(0,0,0,0.75)] border border-white/15">
+            <!-- IG Header -->
+            <div class="flex items-center justify-between pb-3 px-1">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-solarAmber via-gpGreen to-horizonCyan">
+                  <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center font-display font-extrabold text-[10px] text-gpGreen">
+                    GP
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-ivory flex items-center gap-1">
+                    <span>greenpeace</span>
+                    <svg class="w-3.5 h-3.5 text-horizonCyan" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  </div>
+                  <div class="text-[10px] text-ivory/55 font-mono">Brussels • European Union</div>
+                </div>
+              </div>
+              <span class="text-ivory/50 text-xs font-mono">•••</span>
+            </div>
+
+            <!-- 3D Tilt 4:5 Macro Canvas -->
+            <div class="tilt-stage relative w-full aspect-[4/5] rounded-2xl overflow-hidden cursor-pointer select-none" id="ig-tilt-stage">
+              <div id="ig-tilt-card" class="tilt-card relative w-full h-full rounded-2xl overflow-hidden">
+
+                <!-- Background Sky & Sun Graphic (Changes on Golden Hour / Neon Night toggle) -->
+                <div id="ig-art-bg" class="absolute inset-0 transition-all duration-500"
+                     style="background: linear-gradient(165deg, #0D3B66 0%, #1D6FA5 36%, #F59E0B 78%, #FDE68A 100%);">
+                </div>
+
+                <!-- Glowing Sun Orb -->
+                <div id="ig-sun-orb" class="absolute top-12 right-8 w-36 h-36 rounded-full bg-amber-200/80 blur-xl transition-all duration-500"></div>
+
+                <!-- Illustrated Wind Turbines & Solar Horizon SVG -->
+                <svg class="absolute inset-0 w-full h-full tilt-layer-1" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+                  <!-- Turbines -->
+                  <g transform="translate(295, 175)">
+                    <rect x="-2" y="0" width="4" height="170" fill="#FFFFFF" opacity="0.85" />
+                    <g class="turbine-spin-med">
+                      <path d="M0,0 L-2.5,-65 L0,-72 L2.5,-65 Z" fill="#FFFFFF" />
+                      <path d="M0,0 L56,32 L62,38 L53,36 Z" fill="#FFFFFF" />
+                      <path d="M0,0 L-56,32 L-62,38 L-53,36 Z" fill="#FFFFFF" />
+                    </g>
+                  </g>
+                  <g transform="translate(345, 215)">
+                    <rect x="-1.5" y="0" width="3" height="135" fill="#FFFFFF" opacity="0.65" />
+                    <g class="turbine-spin-slow">
+                      <path d="M0,0 L-2,-50 L0,-55 L2,-50 Z" fill="#FFFFFF" opacity="0.85" />
+                      <path d="M0,0 L43,25 L48,29 L41,28 Z" fill="#FFFFFF" opacity="0.85" />
+                      <path d="M0,0 L-43,25 L-48,29 L-41,28 Z" fill="#FFFFFF" opacity="0.85" />
+                    </g>
+                  </g>
+
+                  <!-- European Cityscape & Solar Roofs -->
+                  <path d="M0,375 Q140,345 275,365 T400,350 L400,500 L0,500 Z" fill="#071911" />
+                  <path d="M0,395 L45,395 L45,365 L85,365 L85,388 L145,388 L145,355 L175,342 L205,355 L205,390 L280,390 L280,370 L335,370 L335,392 L400,392 L400,500 L0,500 Z" fill="#040B08" />
+
+                  <!-- Activist Banner Silhouette in Foreground -->
+                  <g transform="translate(32, 398)">
+                    <!-- Banner Poles & Solar-Lit Banner -->
+                    <rect x="8" y="10" width="3" height="75" fill="#94A3B8" />
+                    <rect x="175" y="10" width="3" height="75" fill="#94A3B8" />
+                    <rect x="11" y="14" width="164" height="36" rx="4" fill="#66CC00" />
+                    <text x="93" y="36" text-anchor="middle" fill="#050D09" font-family="Syne, sans-serif" font-weight="800" font-size="11">FOSSIL FREE EUROPE</text>
+                    <!-- Activist Silhouettes -->
+                    <circle cx="35" cy="58" r="8" fill="#050D09" />
+                    <path d="M22,95 Q35,68 48,95 Z" fill="#050D09" />
+                    <circle cx="92" cy="55" r="9" fill="#050D09" />
+                    <path d="M76,95 Q92,66 108,95 Z" fill="#050D09" />
+                    <circle cx="150" cy="58" r="8" fill="#050D09" />
+                    <path d="M137,95 Q150,68 163,95 Z" fill="#050D09" />
+                  </g>
+                </svg>
+
+                <!-- Dark Contrast Scrim for Typography Legibility -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/75"></div>
+
+                <!-- Center-Left Kinetic Typography Layer -->
+                <div class="relative z-10 h-full flex flex-col justify-between p-6 tilt-layer-2">
+                  <!-- Top Subtle Tag -->
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-mono uppercase tracking-widest text-white/90 border border-white/15">
+                      Historic EU Decision
+                    </span>
+                  </div>
+
+                  <!-- Center Headline Block (Inside 9:16 Safe Zone) -->
+                  <div class="my-auto pr-4">
+                    <h3 class="font-display font-extrabold text-3xl sm:text-[34px] leading-[0.98] text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] tracking-tight">
+                      EUROPE GOES<br />
+                      100%<br />
+                      RENEWABLE
+                    </h3>
+
+                    <div class="mt-3 inline-block px-4 py-1.5 rounded-xl bg-gpGreen text-obsidian font-display font-extrabold text-2xl sm:text-[26px] leading-none shadow-[0_8px_24px_rgba(102,204,0,0.5)]">
+                      BY 2040
+                    </div>
+
+                    <p class="mt-3.5 text-sm font-semibold text-white/95 drop-shadow">
+                      People power just rewrote the future.
+                    </p>
+                  </div>
+
+                  <!-- Bottom Brand Anchor & Share Prompt -->
+                  <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                    <span class="inline-flex items-center gap-1 text-[11px] font-mono text-white/90 bg-black/40 px-2.5 py-1 rounded-full">
+                      Share the win ↗
+                    </span>
+                    <span class="font-display font-extrabold text-sm tracking-wider text-white">
+                      GREENPEACE
+                    </span>
+                  </div>
+                </div>
+
+                <!-- 9:16 Story Safe-Zone Overlay Guide (Hidden by default) -->
+                <div id="ig-story-overlay" class="hidden absolute inset-0 z-30 pointer-events-none">
+                  <!-- Left & Right Crop Masks -->
+                  <div class="absolute inset-y-0 left-0 w-[13%] bg-obsidian/75 border-r-2 border-dashed border-solarAmber flex items-center justify-center">
+                    <span class="font-mono text-[9px] text-solarAmber -rotate-90 whitespace-nowrap">STORY CROP</span>
+                  </div>
+                  <div class="absolute inset-y-0 right-0 w-[13%] bg-obsidian/75 border-l-2 border-dashed border-solarAmber flex items-center justify-center">
+                    <span class="font-mono text-[9px] text-solarAmber rotate-90 whitespace-nowrap">STORY CROP</span>
+                  </div>
+                  <!-- Top/Bottom Story UI Safe-Zone Warning -->
+                  <div class="absolute top-2 inset-x-[15%] py-1 rounded bg-solarAmber/90 text-obsidian font-mono font-bold text-[10px] text-center">
+                    ✓ ALL KEY COPY SAFE FOR 9:16 RE-SHARE
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Interactive IG Action Bar -->
+            <div class="pt-3.5 px-1 flex items-center justify-between relative" id="ig-action-bar">
+              <div class="flex items-center gap-4">
+                <button id="ig-like-btn" class="group flex items-center gap-1.5 text-ivory hover:text-rose-500 transition active:scale-125" aria-label="Like Post">
+                  <svg id="ig-like-icon" class="w-6 h-6 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                  <span id="ig-like-count" class="font-mono text-xs text-ivory/80">48.2K</span>
+                </button>
+
+                <button id="ig-comment-btn" class="text-ivory/80 hover:text-gpGreen transition" aria-label="Comment">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                  </svg>
+                </button>
+
+                <button id="ig-share-story-btn" class="text-ivory/80 hover:text-solarAmber transition flex items-center gap-1" aria-label="Share to Story">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                  </svg>
+                  <span class="font-mono text-[10px] text-solarAmber hidden sm:inline">Test Story Reshare</span>
+                </button>
+              </div>
+
+              <button id="ig-save-btn" class="text-ivory/80 hover:text-gpGreen transition" aria-label="Bookmark">
+                <svg id="ig-save-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Visual Spec Cards & Copyable Caption Box (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+
+          <!-- 3 Visual Design & Art Direction Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-panel rounded-2xl p-4 border border-white/10 hover:border-gpGreen/40 transition">
+              <div class="font-mono text-[11px] text-gpGreen mb-1">01 // FORMAT</div>
+              <h4 class="font-display font-bold text-sm text-ivory mb-1.5">4:5 Feed + 9:16 Safe</h4>
+              <p class="text-xs text-ivory/70 leading-relaxed">
+                Maximizes mobile feed height at 1080×1350px while keeping headline layers inside the 9:16 Story safe-zone.
+              </p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 border border-white/10 hover:border-solarAmber/40 transition">
+              <div class="font-mono text-[11px] text-solarAmber mb-1">02 // COMPOSITION</div>
+              <h4 class="font-display font-bold text-sm text-ivory mb-1.5">Split-Horizon Energy</h4>
+              <p class="text-xs text-ivory/70 leading-relaxed">
+                Lower third honors grassroots Greenpeace banner activists; upper two-thirds open into golden-hour wind &amp; solar arrays.
+              </p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 border border-white/10 hover:border-horizonCyan/40 transition">
+              <div class="font-mono text-[11px] text-horizonCyan mb-1">03 // HIERARCHY</div>
+              <h4 class="font-display font-bold text-sm text-ivory mb-1.5">#66CC00 Anchor</h4>
+              <p class="text-xs text-ivory/70 leading-relaxed">
+                High-contrast white display type paired with a Greenpeace Green <span class="font-mono text-gpGreen">BY 2040</span> pill and subtle <span class="italic">Share the win ↗</span> cue.
+              </p>
+            </div>
+          </div>
+
+          <!-- Styled Instagram Caption Box -->
+          <div id="ig-caption-box" class="glass-panel rounded-3xl p-6 sm:p-8 border border-gpGreen/25 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-gpGreen">Official Post Copy</span>
+                <h3 class="font-display font-bold text-xl text-ivory">Instagram Feed Caption</h3>
+              </div>
+
+              <button id="copy-ig-caption-btn" class="bg-gpGreen hover:bg-[#77e600] text-obsidian font-bold text-xs px-4 py-2.5 rounded-xl transition transform active:scale-95 flex items-center gap-2 shadow-[0_0_20px_rgba(102,204,0,0.3)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copy Instagram Caption</span>
+              </button>
+            </div>
+
+            <div id="ig-caption-text" class="space-y-3.5 text-sm sm:text-[15px] text-ivory/90 leading-relaxed font-normal select-all">
+              <p class="font-semibold text-ivory text-base">History just got a deadline. ⚡🌍</p>
+              <p>The EU has officially committed to <strong class="text-gpGreen">100% renewable energy by 2040</strong>.</p>
+              <p>This didn’t happen by accident—and it certainly didn’t happen in a boardroom alone. It happened because millions of people signed petitions, marched through capitals, challenged fossil fuel lobbyists, and refused to back down. Together with communities, allies, and activists across Europe, Greenpeace pushed for a fossil-free future until the impossible became policy.</p>
+              <p>Today, we celebrate. Tomorrow, we make sure every government delivers—and we take this momentum global.</p>
+              <p class="font-semibold text-solarAmber">Drop a ⚡ in the comments if you were part of the push, and share this to your Story to show what collective action can win.</p>
+              <p class="font-mono text-xs text-horizonCyan pt-1">
+                #100PercentRenewable #EU2040 #PeoplePower #ClimateVictory #FossilFreeFuture #Greenpeace
+              </p>
+            </div>
+
+            <!-- Telemetry Footer -->
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ivory/55">
+              <span>748 CHARACTERS • OPTIMAL IG ENGAGEMENT LENGTH</span>
+              <span class="text-gpGreen">6 TARGETED HASHTAGS • STORY-SHARE CTA</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 02: TIKTOK REEL DIRECTOR'S CUT ("THE RECEIPTS OF PEOPLE POWER") -->
+  <!-- ===================================================================== -->
+  <section id="tiktok-reel" class="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 border-t border-white/10 bg-gradient-to-b from-obsidian via-[#07150E] to-obsidian">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-solarAmber mb-2 flex items-center gap-2">
+            <span class="w-6 h-px bg-solarAmber"></span>
+            <span>Deliverable 02 // 22-Second Vertical Retention Edit</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">
+            TikTok Reel: <span class="text-gpGreen">"The Receipts of People Power"</span>
+          </h2>
+        </div>
+        <p class="text-ivory/70 max-w-md text-sm sm:text-base">
+          Built around the high-retention <span class="text-ivory font-semibold">"receipts-to-reality" beat-drop transition</span> trend. Click play or select any beat card to preview the 22s edit.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- LEFT COLUMN: Interactive 9:16 TikTok Phone Simulator (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center reveal-on-scroll">
+
+          <!-- Phone Frame -->
+          <div class="relative w-full max-w-[330px] aspect-[9/16] rounded-[2.6rem] p-3 bg-[#0D1F17] border-2 border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.85)]">
+            <!-- Top Speaker Notch -->
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-4 bg-black rounded-full z-40"></div>
+
+            <!-- Screen Viewport -->
+            <div id="tiktok-screen" class="relative w-full h-full rounded-[2rem] overflow-hidden bg-obsidian flex flex-col justify-between select-none">
+
+              <!-- Impact Flash Overlay (Triggers on Beat 3 Drop) -->
+              <div id="tiktok-beat-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 z-30"></div>
+
+              <!-- Dynamic Animated Scene Canvas (Changes per Beat 0..4) -->
+              <div id="tiktok-scene-stage" class="absolute inset-0 transition-all duration-500">
+                <!-- Populated dynamically via JS for each of the 5 beats -->
+              </div>
+
+              <!-- Top TikTok Header Bar -->
+              <div class="relative z-20 pt-8 px-4 flex items-center justify-between text-white/90 text-xs font-semibold">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/45 backdrop-blur-sm text-gpGreen" id="tiktok-beat-badge">
+                  BEAT 01 • HOOK
+                </span>
+                <span class="font-mono text-[11px] bg-black/45 px-2 py-0.5 rounded" id="tiktok-timer">
+                  0:00 / 0:22
+                </span>
+              </div>
+
+              <!-- Center Native TikTok Text Overlay -->
+              <div class="relative z-20 my-auto px-5 text-center">
+                <div id="tiktok-overlay-text" class="inline-block bg-white text-obsidian font-sans font-extrabold text-base sm:text-lg leading-snug px-3.5 py-2 rounded-xl shadow-[0_8px_25px_rgba(0,0,0,0.65)] transition-all duration-300">
+                  POV: You didn't think protests actually worked.
+                </div>
+                <div id="tiktok-sub-visual" class="mt-3"></div>
+              </div>
+
+              <!-- Bottom TikTok UI Overlay + Right Engagement Stack -->
+              <div class="relative z-20 p-4 pt-12 bg-gradient-to-t from-black/90 via-black/45 to-transparent">
+                <div class="flex items-end justify-between gap-2">
+                  <!-- Handle & Audio Ticker -->
+                  <div class="text-left space-y-1.5 max-w-[78%]">
+                    <div class="font-bold text-xs text-white flex items-center gap-1">
+                      <span>@greenpeace</span>
+                      <span class="px-1.5 py-0.2 rounded bg-gpGreen text-obsidian text-[9px] font-mono font-bold">OFFICIAL</span>
+                    </div>
+                    <p class="text-[11px] text-white/85 line-clamp-2 leading-tight">
+                      Proof that showing up works. ⚡🌍 EU commits to 100% renewable energy by 2040! #ClimateWin #EU2040
+                    </p>
+                    <div class="flex items-center gap-1.5 text-[10px] font-mono text-gpGreen pt-0.5">
+                      <span>♫</span>
+                      <span class="truncate" id="tiktok-audio-cue">Notification ping + rising synth build</span>
+                    </div>
+                  </div>
+
+                  <!-- Right Side Engagement Icons -->
+                  <div class="flex flex-col items-center gap-3 text-white">
+                    <div class="w-8 h-8 rounded-full bg-gpGreen text-obsidian font-display font-extrabold text-[10px] flex items-center justify-center border border-white">
+                      GP
+                    </div>
+                    <div class="text-center">
+                      <div class="text-sm">❤️</div>
+                      <div class="text-[9px] font-mono">142K</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="text-sm">💬</div>
+                      <div class="text-[9px] font-mono">3,810</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="text-sm">↪️</div>
+                      <div class="text-[9px] font-mono">29.4K</div>
+                    </div>
+                    <!-- Spinning Vinyl Audio Disc -->
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-zinc-900 via-zinc-700 to-gpGreen border border-white/40 flex items-center justify-center animate-spin" style="animation-duration: 4s;">
+                      <div class="w-2 h-2 rounded-full bg-obsidian"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Timeline Scrubber Bar -->
+                <div class="mt-3 w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                  <div id="tiktok-progress-bar" class="h-full bg-gpGreen w-0 transition-all duration-150"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Play / Pause Control Deck -->
+          <div class="mt-5 w-full max-w-[330px] flex items-center gap-3">
+            <button id="tiktok-play-btn" class="flex-1 bg-gpGreen hover:bg-[#77e600] text-obsidian font-bold text-xs sm:text-sm py-3 px-4 rounded-2xl transition transform active:scale-95 flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(102,204,0,0.35)]">
+              <span id="tiktok-play-icon">▶</span>
+              <span id="tiktok-play-label">Play 22s Reel Preview</span>
+            </button>
+
+            <!-- Equalizer Visual -->
+            <div class="glass-panel px-3.5 py-3 rounded-2xl flex items-end gap-1 h-[44px]" title="Audio Beat Visualizer">
+              <span class="w-1 bg-gpGreen rounded-full eq-bar" style="animation-delay: 0s;"></span>
+              <span class="w-1 bg-solarAmber rounded-full eq-bar" style="animation-delay: 0.2s;"></span>
+              <span class="w-1 bg-horizonCyan rounded-full eq-bar" style="animation-delay: 0.4s;"></span>
+              <span class="w-1 bg-gpGreen rounded-full eq-bar" style="animation-delay: 0.15s;"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Clickable Storyboard Beats & TikTok Caption (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+
+          <!-- 5 Interactive Beat Cards -->
+          <div class="space-y-3" id="tiktok-beat-list">
+
+            <!-- Beat 0 -->
+            <button type="button" data-beat="0" class="beat-card w-full text-left glass-panel p-4 rounded-2xl border border-gpGreen bg-gpGreen/10 transition hover:border-gpGreen">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-gpGreen text-obsidian">0:00–0:03 • HOOK</span>
+                <span class="font-mono text-[11px] text-ivory/60">SFX: Notification ping + rising synth build</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory/85">
+                <strong class="text-ivory">Visual:</strong> Fast zoom onto smartphone breaking-news alert banner, cutting immediately to smiling activist holding a megaphone outdoors.
+              </p>
+              <div class="mt-2 font-mono text-xs text-solarAmber">
+                On-Screen: "POV: You didn't think protests actually worked."
+              </div>
+            </button>
+
+            <!-- Beat 1 -->
+            <button type="button" data-beat="1" class="beat-card w-full text-left glass-panel p-4 rounded-2xl border border-white/10 transition hover:border-gpGreen/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-white/10 text-ivory">0:03–0:09 • THE PUSH</span>
+                <span class="font-mono text-[11px] text-ivory/60">SFX: Accelerating drumroll + crowd chant</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory/85">
+                <strong class="text-ivory">Visual:</strong> Rapid 0.8s montage cuts of Greenpeace climbers unfurling banners, Brussels/Berlin/Madrid youth marches, solar installs &amp; ticking petition counters.
+              </p>
+              <div class="mt-2 font-mono text-xs text-solarAmber">
+                On-Screen: "Years of marches. / Millions of signatures. / Zero backing down."
+              </div>
+            </button>
+
+            <!-- Beat 2 -->
+            <button type="button" data-beat="2" class="beat-card w-full text-left glass-panel p-4 rounded-2xl border border-white/10 transition hover:border-gpGreen/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-solarAmber text-obsidian">0:09–0:10 • BEAT DROP</span>
+                <span class="font-mono text-[11px] text-ivory/60">SFX: Full upbeat audio drop + crisp whoosh</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory/85">
+                <strong class="text-ivory">Visual:</strong> Snap-cut from raised fist / banner pull directly into sweeping drone shot of European wind turbines spinning against a blazing sunrise.
+              </p>
+              <div class="mt-2 font-mono text-xs text-gpGreen">
+                On-Screen: "BREAKING: EU COMMITS TO 100% RENEWABLE ENERGY BY 2040. ⚡"
+              </div>
+            </button>
+
+            <!-- Beat 3 -->
+            <button type="button" data-beat="3" class="beat-card w-full text-left glass-panel p-4 rounded-2xl border border-white/10 transition hover:border-gpGreen/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-white/10 text-ivory">0:10–0:17 • THE OPTIMISM</span>
+                <span class="font-mono text-[11px] text-ivory/60">SFX: Energetic chorus at full momentum</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory/85">
+                <strong class="text-ivory">Visual:</strong> Bright, human-centered 1.5s cuts—clean electric transit gliding through a green European city, rooftop solar installers high-fiving, families in sunlit parks.
+              </p>
+              <div class="mt-2 font-mono text-xs text-solarAmber">
+                On-Screen: "Cleaner air. Lower bills. A fossil-free Europe."
+              </div>
+            </button>
+
+            <!-- Beat 4 -->
+            <button type="button" data-beat="4" class="beat-card w-full text-left glass-panel p-4 rounded-2xl border border-white/10 transition hover:border-gpGreen/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-white/10 text-ivory">0:17–0:22 • URGENCY &amp; CTA</span>
+                <span class="font-mono text-[11px] text-ivory/60">SFX: Music resolves cleanly on final beat</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory/85">
+                <strong class="text-ivory">Visual:</strong> Direct-to-camera close-up of diverse activist pointing toward caption/link area, transitioning to clean green Greenpeace end-card.
+              </p>
+              <div class="mt-2 font-mono text-xs text-gpGreen">
+                On-Screen: "Europe is just the start. Ready to hold them to it? Link in bio. 👇"
+              </div>
+            </button>
+
+          </div>
+
+          <!-- Copyable TikTok Caption Box -->
+          <div class="glass-panel rounded-3xl p-6 border border-solarAmber/25">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-white/10">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-solarAmber">Algorithm &amp; Stitch Hook</span>
+                <h3 class="font-display font-bold text-lg text-ivory">TikTok Video Caption</h3>
+              </div>
+
+              <button id="copy-tiktok-caption-btn" class="bg-solarAmber hover:bg-[#ffc629] text-obsidian font-bold text-xs px-4 py-2.5 rounded-xl transition transform active:scale-95 flex items-center gap-2 shadow-[0_0_20px_rgba(255,184,0,0.3)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copy TikTok Caption</span>
+              </button>
+            </div>
+
+            <p id="tiktok-caption-text" class="text-sm text-ivory/90 leading-relaxed select-all">
+              Proof that showing up works. ⚡🌍 The EU just committed to <strong class="text-gpGreen">100% renewable energy by 2040</strong>—a massive win powered by activists, communities, and relentless public pressure. Now comes the real test: turning a historic pledge into real steel in the ground and forcing the rest of the world to follow. <strong class="text-solarAmber">Stitch this with what clean energy means for your city, and tap the link in bio to join the accountability campaign.</strong>
+              <br /><span class="font-mono text-xs text-horizonCyan inline-block mt-2">#ClimateWin #100Renewable #EU2040 #ClimateOptimism #Greenpeace #PeoplePower #CleanEnergy #ClimateAction</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 03: NRO GLOBAL DISTRIBUTION & DIGITAL TRANSFORMATION COMMAND  -->
+  <!-- ===================================================================== -->
+  <section id="nro-strategy" class="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-horizonCyan mb-2 flex items-center gap-2">
+            <span class="w-6 h-px bg-horizonCyan"></span>
+            <span>Deliverable 03 // Network Amplification Architecture</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">
+            NRO Distribution Command
+          </h2>
+        </div>
+        <p class="text-ivory/70 max-w-md text-sm sm:text-base">
+          Three-pillar digital transformation playbook enabling 20+ National &amp; Regional Offices to localize and publish in under <span class="font-mono text-gpGreen">20 minutes</span>.
+        </p>
+      </div>
+
+      <!-- Three Strategic Pillars -->
+      <div class="space-y-8">
+
+        <!-- PILLAR 01: Zero-Friction Modular "Victory Toolkit" -->
+        <div class="reveal-on-scroll glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-gpGreen/40 transition">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-gpGreen bg-gpGreen/10 border border-gpGreen/30 px-3 py-1 rounded-full mb-3">
+                <span>PILLAR 01</span>
+                <span>•</span>
+                <span>T+60 MIN INFRASTRUCTURE DEPLOYMENT</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ivory mb-3">
+                Zero-Friction Modular "Victory Toolkit"
+              </h3>
+              <p class="text-sm sm:text-base text-ivory/80 leading-relaxed">
+                Within 60 minutes of the EU announcement, publish a centralized rapid-response package inside the <strong class="text-ivory">Greenpeace Media Library (DAM)</strong> and broadcast simultaneously across <strong class="text-ivory">Global Digital &amp; EU Comms Slack/Mattermost</strong> channels. Delivering editable source files eliminates design bottlenecks, preserves brand cohesion across 20+ markets, and lets lean regional comms teams publish localized assets in <strong class="text-gpGreen">under 20 minutes</strong>.
+              </p>
+            </div>
+
+            <!-- Modular Source File Stack Visual -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+                <div class="font-mono text-[11px] text-gpGreen mb-1">FIGMA &amp; CANVA</div>
+                <div class="font-bold text-sm text-ivory">Locked-Brand IG Templates</div>
+                <div class="text-xs text-ivory/60 mt-1">Separated headline layers for 1-click translation</div>
+              </div>
+              <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+                <div class="font-mono text-[11px] text-solarAmber mb-1">PREMIERE / CAPCUT</div>
+                <div class="font-bold text-sm text-ivory">Clean 4K B-Roll + Cut File</div>
+                <div class="text-xs text-ivory/60 mt-1">Beat-synced timeline ready for local VO/text</div>
+              </div>
+              <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+                <div class="font-mono text-[11px] text-horizonCyan mb-1">DAM + SLACK</div>
+                <div class="font-bold text-sm text-ivory">60-Min Rapid Alert</div>
+                <div class="text-xs text-ivory/60 mt-1">Direct deep-links to EU Comms &amp; Global Digital</div>
+              </div>
+              <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+                <div class="font-mono text-[11px] text-gpGreen mb-1">COPY MATRIX</div>
+                <div class="font-bold text-sm text-ivory">Pre-Approved Hooks</div>
+                <div class="text-xs text-ivory/60 mt-1">Vetted legal/policy claims + regional CTAs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 02: Synchronized Three-Wave Rollout (Interactive 48h Timeline) -->
+        <div class="reveal-on-scroll glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-solarAmber/40 transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-solarAmber bg-solarAmber/10 border border-solarAmber/30 px-3 py-1 rounded-full mb-2">
+                <span>PILLAR 02</span>
+                <span>•</span>
+                <span>48-HOUR CET ALGORITHMIC VELOCITY</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ivory">
+                Synchronized Three-Wave Rollout
+              </h3>
+            </div>
+
+            <!-- Interactive Wave Selector Buttons -->
+            <div class="flex flex-wrap gap-2 bg-obsidian/80 p-1.5 rounded-2xl border border-white/10" id="wave-tabs">
+              <button data-wave="1" class="wave-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-solarAmber text-obsidian transition">
+                Wave 1 (0–2h)
+              </button>
+              <button data-wave="2" class="wave-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition">
+                Wave 2 (2–24h)
+              </button>
+              <button data-wave="3" class="wave-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition">
+                Wave 3 (24–48h)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Wave Content Display -->
+          <div id="wave-display" class="bg-obsidian/70 border border-white/10 rounded-2xl p-5 sm:p-6 transition-all">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- PILLAR 03: Hyper-Localized Framing & Closed-Loop Telemetry -->
+        <div class="reveal-on-scroll glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-horizonCyan/40 transition">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-horizonCyan bg-horizonCyan/10 border border-horizonCyan/30 px-3 py-1 rounded-full mb-2">
+                <span>PILLAR 03</span>
+                <span>•</span>
+                <span>CULTURAL RESONANCE + UTM TELEMETRY</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ivory">
+                Hyper-Localized Framing &amp; Looker Studio Telemetry
+              </h3>
+            </div>
+
+            <!-- Regional Switcher Tabs -->
+            <div class="flex flex-wrap gap-1.5 bg-obsidian/80 p-1.5 rounded-2xl border border-white/10" id="region-tabs">
+              <button data-region="cee" class="region-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-horizonCyan text-obsidian transition">
+                Central &amp; Eastern EU
+              </button>
+              <button data-region="south" class="region-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition">
+                Southern EU
+              </button>
+              <button data-region="west" class="region-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition">
+                Western &amp; Northern EU
+              </button>
+              <button data-region="mena" class="region-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition">
+                MENA Spillover
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Regional Localization + Simulated Looker Studio Telemetry -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Localized Framing Card (7 Cols) -->
+            <div id="region-framing-card" class="lg:col-span-7 bg-obsidian/75 border border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Live UTM Looker Studio Telemetry Card (5 Cols) -->
+            <div class="lg:col-span-5 bg-obsidian/90 border border-gpGreen/25 rounded-2xl p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-gpGreen animate-ping"></span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-gpGreen">Looker Studio UTM Feed</span>
+                </div>
+                <span class="font-mono text-[10px] text-ivory/50" id="telemetry-utm-tag">utm_region=cee_eu</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 my-4">
+                <div class="p-3 rounded-xl bg-white/5">
+                  <div class="text-[11px] font-mono text-ivory/60">Save / Share Velocity</div>
+                  <div class="font-display font-extrabold text-2xl text-gpGreen mt-0.5" id="metric-velocity">+340%</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5">
+                  <div class="text-[11px] font-mono text-ivory/60">Planet 4 Conversion</div>
+                  <div class="font-display font-extrabold text-2xl text-solarAmber mt-0.5" id="metric-conversion">18.4%</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5">
+                  <div class="text-[11px] font-mono text-ivory/60">Active NRO Handles</div>
+                  <div class="font-display font-extrabold text-xl text-ivory mt-0.5" id="metric-nros">7 NROs Live</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5">
+                  <div class="text-[11px] font-mono text-ivory/60">6-Hr Resyndication</div>
+                  <div class="font-display font-extrabold text-xl text-horizonCyan mt-0.5" id="metric-sync">Top Hook #1</div>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-ivory/60 leading-relaxed font-mono">
+                Closed-loop UTM attribution identifies top-performing regional hooks within 6 hours for immediate network-wide re-syndication.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 py-12 px-4 sm:px-8 lg:px-14 bg-obsidian">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="font-display font-extrabold text-lg text-ivory tracking-wide">
+          GREENPEACE <span class="text-gpGreen">//</span> EU 2040 VICTORY HUB
+        </div>
+        <p class="text-xs sm:text-sm text-ivory/65 mt-1">
+          Crafted by <strong class="text-ivory">Fadi Gedeon</strong> — Digital Transformation Lead, Greenpeace MENA
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="footer-copy-btn" class="glass-panel hover:border-gpGreen/50 text-xs font-mono px-4 py-2.5 rounded-xl text-ivory transition">
+          Copy Full Strategy Brief
+        </button>
+        <a href="#hero" class="bg-gpGreen/15 hover:bg-gpGreen hover:text-obsidian text-gpGreen border border-gpGreen/40 font-mono font-bold text-xs px-4 py-2.5 rounded-xl transition">
+          Back to Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------------------------------------------------------------
+         1. TOAST NOTIFICATION SYSTEM
+      --------------------------------------------------------------------- */
+      const toastContainer = document.getElementById('toast-container');
+
+      function showToast(message, accent = '#66CC00') {
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto glass-pill px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium text-ivory transform translate-y-4 opacity-0 transition-all duration-300';
+        toast.style.borderColor = accent;
+        toast.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${accent}"></span>
+          <span>${message}</span>
+        `;
+        toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-4', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-4', 'opacity-0');
+          setTimeout(() => toast.remove(), 320);
+        }, 3200);
+      }
+
+      /* ---------------------------------------------------------------------
+         2. CLIPBOARD HELPER (IFRAME-SAFE execCommand + FALLBACK)
+      --------------------------------------------------------------------- */
+      function copyToClipboard(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg, '#66CC00');
+        } catch (err) {
+          showToast('Unable to copy automatically — please select text manually.', '#FFB800');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      const igCaptionFull = `History just got a deadline. ⚡🌍
+
+The EU has officially committed to 100% renewable energy by 2040.
+
+This didn’t happen by accident—and it certainly didn’t happen in a boardroom alone. It happened because millions of people signed petitions, marched through capitals, challenged fossil fuel lobbyists, and refused to back down. Together with communities, allies, and activists across Europe, Greenpeace pushed for a fossil-free future until the impossible became policy.
+
+Today, we celebrate. Tomorrow, we make sure every government delivers—and we take this momentum global.
+
+Drop a ⚡ in the comments if you were part of the push, and share this to your Story to show what collective action can win.
+
+#100PercentRenewable #EU2040 #PeoplePower #ClimateVictory #FossilFreeFuture #Greenpeace`;
+
+      const tiktokCaptionFull = `Proof that showing up works. ⚡🌍 The EU just committed to 100% renewable energy by 2040—a massive win powered by activists, communities, and relentless public pressure. Now comes the real test: turning a historic pledge into real steel in the ground and forcing the rest of the world to follow. Stitch this with what clean energy means for your city, and tap the link in bio to join the accountability campaign.
+
+#ClimateWin #100Renewable #EU2040 #ClimateOptimism #Greenpeace #PeoplePower #CleanEnergy #ClimateAction`;
+
+      const completeBriefText = `GREENPEACE EU 2040 100% RENEWABLE VICTORY — DIGITAL CAMPAIGN PACKAGE
+Author: Fadi Gedeon, Digital Transformation Lead, Greenpeace MENA
+
+=== 1. INSTAGRAM MACRO CAPTION ===
+${igCaptionFull}
+
+=== 2. TIKTOK REEL ("THE RECEIPTS OF PEOPLE POWER" - 22s) ===
+${tiktokCaptionFull}
+
+=== 3. NRO DISTRIBUTION STRATEGY ===
+• Pillar 1: Zero-Friction Modular "Victory Toolkit" via Greenpeace Media Library (DAM) + Global Digital/EU Comms Slack/Mattermost within 60 minutes (editable Figma/Canva templates, Premiere/CapCut project files, <20 min localization).
+• Pillar 2: Synchronized Three-Wave Rollout (Wave 1: 0-2h Flagship IG Collab across EU NROs; Wave 2: 2-24h Planet 4 hero banners, segmented emails & WhatsApp/Telegram activist groups; Wave 3: 24-48h Local spokesperson Reels, Stitches & press embeds).
+• Pillar 3: Hyper-Localized Framing (CEE energy independence & lower utility bills; Southern EU green jobs & heatwave resilience; Western/Northern EU industrial leadership & coal phase-out; MENA "If Europe can, we can next" spillover) backed by Looker Studio UTM telemetry.`;
+
+      document.getElementById('copy-ig-caption-btn').addEventListener('click', () => {
+        copyToClipboard(igCaptionFull, 'Instagram caption copied to clipboard!');
+      });
+
+      document.getElementById('copy-tiktok-caption-btn').addEventListener('click', () => {
+        copyToClipboard(tiktokCaptionFull, 'TikTok caption copied to clipboard!');
+      });
+
+      document.getElementById('copy-all-brief-btn').addEventListener('click', () => {
+        copyToClipboard(completeBriefText, 'Complete EU 2040 Campaign Brief copied!');
+      });
+
+      document.getElementById('footer-copy-btn').addEventListener('click', () => {
+        copyToClipboard(completeBriefText, 'Complete EU 2040 Campaign Brief copied!');
+      });
+
+      /* ---------------------------------------------------------------------
+         3. AMBIENT CURSOR HALO + FLOATING SOLAR MOTES + PARALLAX ENGINE
+      --------------------------------------------------------------------- */
+      const cursorHalo = document.getElementById('cursor-halo');
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (cursorHalo) {
+          cursorHalo.style.left = `${mouseX}px`;
+          cursorHalo.style.top = `${mouseY}px`;
+        }
+      }, { passive: true });
+
+      // Generate Floating Solar Light Motes
+      const motesContainer = document.getElementById('solar-motes');
+      for (let i = 0; i < 22; i++) {
+        const mote = document.createElement('span');
+        const size = (Math.random() * 4 + 2).toFixed(1);
+        mote.className = 'mote absolute rounded-full';
+        mote.style.width = `${size}px`;
+        mote.style.height = `${size}px`;
+        mote.style.left = `${Math.random() * 100}%`;
+        mote.style.top = `${Math.random() * 85}%`;
+        mote.style.background = i % 3 === 0 ? '#FFB800' : i % 2 === 0 ? '#66CC00' : '#38BDF8';
+        mote.style.boxShadow = `0 0 10px ${mote.style.background}`;
+        mote.style.setProperty('--dur', `${(Math.random() * 5 + 5).toFixed(1)}s`);
+        mote.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+        motesContainer.appendChild(mote);
+      }
+
+      // Multi-Layer Parallax Scroll Loop (requestAnimationFrame)
+      const skyLayer = document.getElementById('parallax-sky');
+      const watermarkLayer = document.getElementById('parallax-watermark');
+      const horizonFar = document.getElementById('parallax-horizon-far');
+      const horizonMid = document.getElementById('parallax-horizon-mid');
+      const horizonNear = document.getElementById('parallax-horizon-near');
+
+      let ticking = false;
+      function updateParallax() {
+        const scrollY = window.scrollY;
+        const heroHeight = window.innerHeight;
+
+        if (scrollY <= heroHeight * 1.4) {
+          if (skyLayer) skyLayer.style.transform = `translate3d(0, ${scrollY * 0.15}px, 0)`;
+          if (watermarkLayer) watermarkLayer.style.transform = `translate3d(${-scrollY * 0.22}px, ${scrollY * 0.2}px, 0)`;
+          if (horizonFar) horizonFar.style.transform = `translate3d(0, ${scrollY * 0.35}px, 0)`;
+          if (horizonMid) horizonMid.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0)`;
+          if (horizonNear) horizonNear.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0)`;
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      /* ---------------------------------------------------------------------
+         4. INTERSECTION OBSERVER (SCROLL REVEALS & ACTIVE NAV TRACKING)
+      --------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const sections = ['instagram-studio', 'tiktok-reel', 'nro-strategy'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              if (link.dataset.nav === id) {
+                link.classList.add('bg-gpGreen/20', 'text-gpGreen', 'font-bold');
+              } else {
+                link.classList.remove('bg-gpGreen/20', 'text-gpGreen', 'font-bold');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+
+      sections.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec) navObserver.observe(sec);
+      });
+
+      /* ---------------------------------------------------------------------
+         5. INSTAGRAM MACRO STUDIO INTERACTIVITY (3D TILT, SAFE ZONE, THEME, LIKE)
+      --------------------------------------------------------------------- */
+      const tiltStage = document.getElementById('ig-tilt-stage');
+      const tiltCard = document.getElementById('ig-tilt-card');
+
+      tiltStage.addEventListener('mousemove', (e) => {
+        const rect = tiltStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+      });
+
+      tiltStage.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+
+      // Feed (4:5) vs Story Safe-Zone (9:16) Toggle
+      const btnFeed = document.getElementById('ig-mode-feed');
+      const btnStory = document.getElementById('ig-mode-story');
+      const storyOverlay = document.getElementById('ig-story-overlay');
+
+      btnFeed.addEventListener('click', () => {
+        storyOverlay.classList.add('hidden');
+        btnFeed.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-gpGreen text-obsidian transition';
+        btnStory.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-ivory/75 hover:text-ivory transition';
+      });
+
+      btnStory.addEventListener('click', () => {
+        storyOverlay.classList.remove('hidden');
+        btnStory.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-solarAmber text-obsidian transition';
+        btnFeed.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-ivory/75 hover:text-ivory transition';
+        showToast('9:16 Story Safe-Zone guides enabled', '#FFB800');
+      });
+
+      // Golden Hour vs Night Neon Theme Toggle
+      const themeToggleBtn = document.getElementById('ig-theme-toggle');
+      const igArtBg = document.getElementById('ig-art-bg');
+      const igSunOrb = document.getElementById('ig-sun-orb');
+      const themeLabel = document.getElementById('ig-theme-label');
+      const themeDot = document.getElementById('ig-theme-dot');
+      let isGoldenHour = true;
+
+      themeToggleBtn.addEventListener('click', () => {
+        isGoldenHour = !isGoldenHour;
+        if (isGoldenHour) {
+          igArtBg.style.background = 'linear-gradient(165deg, #0D3B66 0%, #1D6FA5 36%, #F59E0B 78%, #FDE68A 100%)';
+          igSunOrb.style.background = 'rgba(253, 230, 138, 0.8)';
+          themeLabel.textContent = 'Golden Hour';
+          themeDot.className = 'w-2 h-2 rounded-full bg-solarAmber';
+        } else {
+          igArtBg.style.background = 'linear-gradient(165deg, #030B08 0%, #092C1E 45%, #0E7490 82%, #66CC00 100%)';
+          igSunOrb.style.background = 'rgba(102, 204, 0, 0.45)';
+          themeLabel.textContent = 'Night Neon';
+          themeDot.className = 'w-2 h-2 rounded-full bg-gpGreen';
+        }
+      });
+
+      // Interactive Like Button with Emoji Burst
+      const likeBtn = document.getElementById('ig-like-btn');
+      const likeIcon = document.getElementById('ig-like-icon');
+      const likeCount = document.getElementById('ig-like-count');
+      const actionBar = document.getElementById('ig-action-bar');
+      let liked = false;
+
+      function spawnEmojiBurst() {
+        const emojis = ['⚡', '🌍', '💚', '☀️'];
+        for (let i = 0; i < 6; i++) {
+          const span = document.createElement('span');
+          span.className = 'emoji-burst text-lg';
+          span.textContent = emojis[i % emojis.length];
+          span.style.left = `${20 + Math.random() * 35}px`;
+          span.style.top = '0px';
+          span.style.setProperty('--tx', `${(Math.random() - 0.5) * 90}px`);
+          actionBar.appendChild(span);
+          setTimeout(() => span.remove(), 950);
+        }
+      }
+
+      likeBtn.addEventListener('click', () => {
+        liked = !liked;
+        if (liked) {
+          likeIcon.setAttribute('fill', '#F43F5E');
+          likeIcon.setAttribute('stroke', '#F43F5E');
+          likeCount.textContent = '48.3K';
+          spawnEmojiBurst();
+        } else {
+          likeIcon.setAttribute('fill', 'none');
+          likeIcon.setAttribute('stroke', 'currentColor');
+          likeCount.textContent = '48.2K';
+        }
+      });
+
+      document.getElementById('ig-share-story-btn').addEventListener('click', () => {
+        btnStory.click();
+        tiltStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.getElementById('ig-comment-btn').addEventListener('click', () => {
+        document.getElementById('ig-caption-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      const saveBtn = document.getElementById('ig-save-btn');
+      const saveIcon = document.getElementById('ig-save-icon');
+      let saved = false;
+      saveBtn.addEventListener('click', () => {
+        saved = !saved;
+        saveIcon.setAttribute('fill', saved ? '#66CC00' : 'none');
+        saveIcon.setAttribute('stroke', saved ? '#66CC00' : 'currentColor');
+        if (saved) showToast('Saved to NRO Campaign Collection', '#66CC00');
+      });
+
+      /* ---------------------------------------------------------------------
+         6. TIKTOK 22-SECOND REEL SIMULATOR
+      --------------------------------------------------------------------- */
+      const beatsData = [
+        {
+          id: 0,
+          start: 0,
+          end: 3,
+          badge: 'BEAT 01 • HOOK',
+          text: "POV: You didn't think protests actually worked.",
+          audio: 'Notification ping + rising synth build',
+          bg: 'linear-gradient(160deg, #0B192C 0%, #1E3E62 60%, #050D09 100%)',
+          subHtml: `<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 text-xs font-mono text-solarAmber animate-bounce">🔔 BREAKING NEWS ALERT • BRUSSELS</div>`,
+        },
+        {
+          id: 1,
+          start: 3,
+          end: 9,
+          badge: 'BEAT 02 • THE PUSH',
+          text: 'Years of marches. Millions of signatures. Zero backing down.',
+          audio: 'Accelerating drumroll + crowd chant',
+          bg: 'linear-gradient(160deg, #271506 0%, #7C2D12 55%, #050D09 100%)',
+          subHtml: `<div class="mt-2 px-3 py-2 rounded-xl bg-black/70 border border-solarAmber/40 font-mono text-xs text-ivory">
+            PETITIONS: <span id="petition-counter" class="text-gpGreen font-bold">1,420,000+</span> ✊
+          </div>`,
+        },
+        {
+          id: 2,
+          start: 9,
+          end: 10.5,
+          badge: 'BEAT 03 • BEAT DROP ⚡',
+          text: 'BREAKING: EU COMMITS TO 100% RENEWABLE ENERGY BY 2040. ⚡',
+          audio: 'Full upbeat audio drop + crisp whoosh SFX',
+          bg: 'linear-gradient(155deg, #064E3B 0%, #66CC00 65%, #FFB800 100%)',
+          subHtml: `<div class="text-3xl animate-pulse">🌬️⚡☀️</div>`,
+        },
+        {
+          id: 3,
+          start: 10.5,
+          end: 17,
+          badge: 'BEAT 04 • THE OPTIMISM',
+          text: 'Cleaner air. Lower bills. A fossil-free Europe.',
+          audio: 'Energetic chorus at full momentum',
+          bg: 'linear-gradient(160deg, #0C4A6E 0%, #0284C7 50%, #10B981 100%)',
+          subHtml: `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold text-white">🚄 Clean Transit • ☀️ Rooftop Solar</div>`,
+        },
+        {
+          id: 4,
+          start: 17,
+          end: 22,
+          badge: 'BEAT 05 • URGENCY & CTA',
+          text: 'Europe is just the start. Ready to hold them to it? Link in bio. 👇',
+          audio: 'Music resolves cleanly on final beat',
+          bg: 'linear-gradient(165deg, #050D09 0%, #0F2E1E 55%, #66CC00 100%)',
+          subHtml: `<div class="mt-2 inline-block px-4 py-1.5 rounded-full bg-gpGreen text-obsidian font-display font-extrabold text-xs tracking-wider shadow-lg">GREENPEACE // JOIN THE PUSH</div>`,
+        },
+      ];
+
+      const sceneStage = document.getElementById('tiktok-scene-stage');
+      const beatBadge = document.getElementById('tiktok-beat-badge');
+      const overlayText = document.getElementById('tiktok-overlay-text');
+      const subVisual = document.getElementById('tiktok-sub-visual');
+      const audioCue = document.getElementById('tiktok-audio-cue');
+      const timerDisplay = document.getElementById('tiktok-timer');
+      const progressBar = document.getElementById('tiktok-progress-bar');
+      const beatFlash = document.getElementById('tiktok-beat-flash');
+      const beatCards = document.querySelectorAll('.beat-card');
+
+      let currentBeatIndex = 0;
+      let elapsedSeconds = 0;
+      let isPlayingReel = false;
+      let reelInterval = null;
+      let petitionInterval = null;
+
+      function renderBeat(index, triggerFlash = false) {
+        const beat = beatsData[index];
+        currentBeatIndex = index;
+
+        sceneStage.style.background = beat.bg;
+        beatBadge.textContent = beat.badge;
+        overlayText.textContent = beat.text;
+        subVisual.innerHTML = beat.subHtml;
+        audioCue.textContent = beat.audio;
+
+        if (index === 2 || triggerFlash) {
+          beatFlash.classList.remove('animate-beat-flash');
+          void beatFlash.offsetWidth; // trigger reflow
+          beatFlash.classList.add('animate-beat-flash');
+        }
+
+        // Highlight active storyboard card
+        beatCards.forEach((card, idx) => {
+          if (idx === index) {
+            card.classList.add('border-gpGreen', 'bg-gpGreen/10');
+            card.classList.remove('border-white/10');
+          } else {
+            card.classList.remove('border-gpGreen', 'bg-gpGreen/10');
+            card.classList.add('border-white/10');
+          }
+        });
+
+        // Animate petition counter during Beat 1
+        clearInterval(petitionInterval);
+        if (index === 1) {
+          let count = 1420000;
+          petitionInterval = setInterval(() => {
+            count += 48500;
+            const counterEl = document.getElementById('petition-counter');
+            if (counterEl) {
+              counterEl.textContent = `${count.toLocaleString()}+`;
+            }
+          }, 120);
+        }
+      }
+
+      function formatTimecode(sec) {
+        const s = Math.min(22, Math.floor(sec));
+        return `0:${s < 10 ? '0' : ''}${s} / 0:22`;
+      }
+
+      const playBtn = document.getElementById('tiktok-play-btn');
+      const playIcon = document.getElementById('tiktok-play-icon');
+      const playLabel = document.getElementById('tiktok-play-label');
+
+      function stopReel() {
+        isPlayingReel = false;
+        clearInterval(reelInterval);
+        clearInterval(petitionInterval);
+        playIcon.textContent = '▶';
+        playLabel.textContent = 'Play 22s Reel Preview';
+      }
+
+      function startReel() {
+        if (elapsedSeconds >= 22) elapsedSeconds = 0;
+        isPlayingReel = true;
+        playIcon.textContent = '⏸';
+        playLabel.textContent = 'Pause Reel Preview';
+
+        reelInterval = setInterval(() => {
+          elapsedSeconds += 0.2;
+          if (elapsedSeconds >= 22) {
+            elapsedSeconds = 22;
+            timerDisplay.textContent = '0:22 / 0:22';
+            progressBar.style.width = '100%';
+            stopReel();
+            return;
+          }
+
+          timerDisplay.textContent = formatTimecode(elapsedSeconds);
+          progressBar.style.width = `${(elapsedSeconds / 22) * 100}%`;
+
+          const activeBeat = beatsData.findIndex(
+            (b) => elapsedSeconds >= b.start && elapsedSeconds < b.end
+          );
+          if (activeBeat !== -1 && activeBeat !== currentBeatIndex) {
+            renderBeat(activeBeat, activeBeat === 2);
+          }
+        }, 200);
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (isPlayingReel) {
+          stopReel();
+        } else {
+          startReel();
+        }
+      });
+
+      beatCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = parseInt(card.dataset.beat, 10);
+          elapsedSeconds = beatsData[idx].start;
+          timerDisplay.textContent = formatTimecode(elapsedSeconds);
+          progressBar.style.width = `${(elapsedSeconds / 22) * 100}%`;
+          renderBeat(idx, idx === 2);
+        });
+      });
+
+      // Initialize Beat 0
+      renderBeat(0);
+
+      /* ---------------------------------------------------------------------
+         7. PILLAR 02: INTERACTIVE THREE-WAVE ROLLOUT TIMELINE
+      --------------------------------------------------------------------- */
+      const waveContent = {
+        1: {
+          title: 'Wave 1 (0–2 Hours): Flagship Social Collab Surge',
+          badge: 'PEAK ALGORITHMIC VELOCITY',
+          summary:
+            'Trigger a coordinated flagship launch across major EU NRO Instagram and TikTok handles, pairing Greenpeace EU with high-reach national accounts (Germany, France, Spain, Italy, Poland) via Instagram’s native Collab feature to pool likes, comments, and algorithmic momentum onto a single canonical post.',
+          channels: ['Instagram Collab Posts', 'TikTok Native Uploads', 'EU Comms War-Room Sync'],
+        },
+        2: {
+          title: 'Wave 2 (2–24 Hours): Owned-Channel & Supporter Activation',
+          badge: 'CONVERSION & MOBILIZATION',
+          summary:
+            'Activate owned digital infrastructure—updating Planet 4 CMS homepages with an identical victory hero banner, deploying segmented supporter emails, and pushing ready-to-forward macro graphics into activist WhatsApp and Telegram broadcast groups to convert social virality into petition signatures and donor retention.',
+          channels: ['Planet 4 CMS Hero Banners', 'Segmented Email Blasts', 'WhatsApp & Telegram Broadcasts'],
+        },
+        3: {
+          title: 'Wave 3 (24–48 Hours): Spokesperson Stitches & Media Ownership',
+          badge: 'SUSTAINED NARRATIVE CONTROL',
+          summary:
+            'Transition to local spokesperson reaction Reels, TikTok Stitches with community voices, and press-ready social embeds to sustain narrative ownership across national broadcast and print media as governments respond to the 2040 mandate.',
+          channels: ['Local Spokesperson Reels', 'TikTok Community Stitches', 'Press-Ready Social Embeds'],
+        },
+      };
+
+      const waveDisplay = document.getElementById('wave-display');
+      const waveBtns = document.querySelectorAll('.wave-btn');
+
+      function renderWave(waveNum) {
+        const data = waveContent[waveNum];
+        waveDisplay.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="font-display font-bold text-lg sm:text-xl text-ivory">${data.title}</h4>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-solarAmber/15 text-solarAmber border border-solarAmber/30">${data.badge}</span>
+          </div>
+          <p class="text-sm text-ivory/80 leading-relaxed mb-4">${data.summary}</p>
+          <div class="flex flex-wrap gap-2">
+            ${data.channels
+              .map(
+                (ch) =>
+                  `<span class="font-mono text-xs px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gpGreen">✓ ${ch}</span>`
+              )
+              .join('')}
+          </div>
+        `;
+      }
+
+      waveBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const w = btn.dataset.wave;
+          waveBtns.forEach((b) => {
+            if (b.dataset.wave === w) {
+              b.className = 'wave-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-solarAmber text-obsidian transition';
+            } else {
+              b.className = 'wave-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition';
+            }
+          });
+          renderWave(w);
+        });
+      });
+
+      renderWave(1);
+
+      /* ---------------------------------------------------------------------
+         8. PILLAR 03: REGIONAL LOCALIZATION MATRIX + UTM TELEMETRY
+      --------------------------------------------------------------------- */
+      const regionalData = {
+        cee: {
+          label: 'Central & Eastern Europe (Poland, Hungary, Czechia, Romania)',
+          angle: 'Energy Independence & Lower Household Utility Bills',
+          headline: '“Clean Homegrown Power: Europe Locks In 100% Renewables by 2040.”',
+          copy: 'Frames the 2040 mandate around breaking dependence on volatile imported fossil fuels, permanently lowering household heating/electricity bills, and unlocking EU grid modernization funds.',
+          utm: 'utm_region=cee_eu&utm_hook=energy_independence',
+          velocity: '+340%',
+          conversion: '18.4%',
+          nros: '7 NROs Live',
+          sync: 'Utility-Bill Hook #1',
+        },
+        south: {
+          label: 'Southern Europe (Spain, Italy, Greece, Portugal)',
+          angle: 'Green Job Creation & Heatwave Climate Resilience',
+          headline: '“Solar Superpower: 100% Renewable Europe by 2040 Protects Our Future.”',
+          copy: 'Connects abundant Mediterranean solar and wind potential directly to youth green-collar employment, agricultural protection, and frontline resilience against record summer heatwaves.',
+          utm: 'utm_region=south_eu&utm_hook=solar_resilience',
+          velocity: '+415%',
+          conversion: '21.2%',
+          nros: '6 NROs Live',
+          sync: 'Solar-Jobs Hook #1',
+        },
+        west: {
+          label: 'Western & Northern Europe (Germany, France, Netherlands, Nordics)',
+          angle: 'Industrial Leadership & Coal/Gas Phase-Out Accountability',
+          headline: '“History Has a Deadline: No Excuses Left to Delay the Fossil Phase-Out.”',
+          copy: 'Positions the 2040 target as the decisive victory over fossil lobbyists while pivoting immediately to holding national ministries accountable for rapid coal and gas retirement.',
+          utm: 'utm_region=west_north_eu&utm_hook=fossil_accountability',
+          velocity: '+390%',
+          conversion: '19.8%',
+          nros: '9 NROs Live',
+          sync: 'Accountability Hook #1',
+        },
+        mena: {
+          label: 'Greenpeace MENA Spillover Framing',
+          angle: 'Global Momentum (“If Europe Can, We Can Next”)',
+          headline: '“Europe Just Proved 100% Renewables Are Possible. The Sun-Rich MENA Region Is Next.”',
+          copy: 'Exports European people-power momentum to inspire youth and civil society across MENA, spotlighting the region’s unmatched solar potential for a just, clean energy transition.',
+          utm: 'utm_region=mena_spillover&utm_hook=global_momentum',
+          velocity: '+460%',
+          conversion: '22.7%',
+          nros: 'MENA Hub Live',
+          sync: 'Spillover Hook #1',
+        },
+      };
+
+      const regionCard = document.getElementById('region-framing-card');
+      const regionBtns = document.querySelectorAll('.region-btn');
+
+      function renderRegion(key) {
+        const d = regionalData[key];
+        regionCard.innerHTML = `
+          <div>
+            <div class="font-mono text-xs text-horizonCyan mb-1">${d.label}</div>
+            <div class="inline-block px-2.5 py-1 rounded-md bg-gpGreen/15 text-gpGreen font-mono text-xs font-bold mb-3">
+              Strategic Hook: ${d.angle}
+            </div>
+            <h4 class="font-display font-bold text-lg sm:text-xl text-ivory mb-2.5">${d.headline}</h4>
+            <p class="text-sm text-ivory/80 leading-relaxed">${d.copy}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-ivory/60">
+            <span>Planet 4 Localized Action Ready</span>
+            <span class="text-gpGreen">Figma Layer ID: #LOCAL_${key.toUpperCase()}</span>
+          </div>
+        `;
+
+        document.getElementById('telemetry-utm-tag').textContent = d.utm;
+        document.getElementById('metric-velocity').textContent = d.velocity;
+        document.getElementById('metric-conversion').textContent = d.conversion;
+        document.getElementById('metric-nros').textContent = d.nros;
+        document.getElementById('metric-sync').textContent = d.sync;
+      }
+
+      regionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = btn.dataset.region;
+          regionBtns.forEach((b) => {
+            if (b.dataset.region === r) {
+              b.className = 'region-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-horizonCyan text-obsidian transition';
+            } else {
+              b.className = 'region-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-ivory/75 hover:text-ivory transition';
+            }
+          });
+          renderRegion(r);
+        });
+      });
+
+      renderRegion('cee');
+    });
+  </script>
+</body>
+</html>
